@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week One — What Do I Actually Believe?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1ea;
+    --paper-deep: #ebe5d9;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --ink-faded: #8a7d6e;
+    --rust: #9c4221;
+    --rust-soft: #b85a3a;
+    --rule: #d4ccbd;
+    --highlight: #ede5d2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(139, 115, 85, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Cover */
+  .cover {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 100px;
+    margin-bottom: 80px;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+
+  .week-number {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  h1.cover-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  .cover-intro {
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+
+  .cover-intro p { margin-bottom: 18px; }
+
+  .cover-intro p.emphasis {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* Section dividers */
+  .section-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-faded);
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin: 80px 0 48px;
+    position: relative;
+  }
+
+  .section-mark::before,
+  .section-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-mark::before { left: 50%; transform: translateX(-180px); }
+  .section-mark::after { left: 50%; transform: translateX(100px); }
+
+  /* Day headers */
+  .day {
+    margin-top: 64px;
+    scroll-margin-top: 40px;
+  }
+
+  .day-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 40px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Body text */
+  p {
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  p.soft { color: var(--ink-soft); }
+
+  em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* Lists */
+  ul {
+    list-style: none;
+    margin: 24px 0 32px;
+    padding-left: 24px;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+  }
+
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+  }
+
+  /* Scripture block */
+  .scripture {
+    margin: 56px 0;
+    padding: 0 0 0 32px;
+    border-left: 2px solid var(--rust);
+    position: relative;
+  }
+
+  .scripture-text {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.005em;
+  }
+
+  .scripture-cite {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+  }
+
+  .scripture-reflection {
+    margin-top: 32px;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .scripture-reflection p { margin-bottom: 16px; }
+
+  /* Reflection prompts */
+  .prompt {
+    margin: 56px 0 32px;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .prompt-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+  }
+
+  .prompt p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .prompt-action {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .prompt-action strong {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .prompt-action em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* Video card */
+  .video-card {
+    margin: 48px 0;
+    padding: 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .video-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .video-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .video-duration {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-faded);
+    margin-bottom: 16px;
+  }
+
+  .video-card p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .video-link {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-soft);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .video-link:hover { color: var(--rust-soft); }
+
+  /* Sunday reflection */
+  .sunday {
+    margin-top: 96px;
+    padding-top: 80px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sunday h2 {
+    margin-bottom: 32px;
+  }
+
+  .sunday-recall {
+    margin: 32px 0;
+    padding: 28px 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+  }
+
+  .sunday-recall .recall-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .sunday-recall p {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .sunday-questions {
+    margin: 40px 0 32px;
+    counter-reset: question;
+  }
+
+  .sunday-questions li {
+    counter-increment: question;
+    padding-left: 48px;
+    margin-bottom: 24px;
+    position: relative;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .sunday-questions li::before {
+    content: counter(question, decimal-leading-zero);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    position: absolute;
+    left: 0;
+    top: 4px;
+  }
+
+  /* Closing */
+  .closing {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .closing p {
+    font-style: italic;
+    color: var(--ink-faded);
+    font-size: 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .page { padding: 48px 24px 80px; }
+    .cover { min-height: 80vh; padding-bottom: 60px; margin-bottom: 48px; }
+    .scripture { padding-left: 20px; }
+    .scripture-text { font-size: 21px; }
+    .section-mark::before,
+    .section-mark::after { width: 50px; }
+    .section-mark::before { transform: translateX(-130px); }
+    .section-mark::after { transform: translateX(80px); }
+    .video-card, .sunday-recall, .prompt-action { padding: 24px; }
+    .sunday-questions li { padding-left: 36px; }
+  }
+
+  /* Print styles for PDF export */
+  @media print {
+    body { background: white; font-size: 11pt; }
+    body::before { display: none; }
+    .page { max-width: 100%; padding: 0.75in; }
+    .cover { min-height: auto; page-break-after: always; padding-bottom: 0; margin-bottom: 0; }
+    .day { page-break-inside: avoid; }
+    .sunday { page-break-before: always; }
+    h1.cover-title { font-size: 36pt; }
+    h2 { font-size: 18pt; }
+    .scripture-text { font-size: 14pt; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a href="index.html" style="display: inline-block; margin-bottom: 32px; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink-faded); text-decoration: none; letter-spacing: 0.1em;">← All Weeks</a>
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="eyebrow">Plan One · A Reflection Before the Journey</div>
+    <div class="week-number">Week One</div>
+    <h1 class="cover-title">What do I<br>actually believe?</h1>
+    <div class="cover-intro">
+      <p>Most of us have never really stopped to ask what we actually believe about God.</p>
+      <p>We've got <em>something</em> — some picture, some feeling, some inherited sense of who He is. But where did it come from? Is it ours? Is it even right?</p>
+      <p class="emphasis">This week isn't about answers. It's about looking honestly at the picture you've been carrying.</p>
+      <p>That's it. That's the week.</p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <div class="video-card">
+    <div class="video-label">Anchor Video · Watch this week</div>
+    <div class="video-title">The Bible Project — "God"</div>
+    <div class="video-duration">About 6 minutes</div>
+    <p>Watch it whenever feels right this week. Maybe before Monday. Maybe Sunday night with a cup of coffee. There's no quiz.</p>
+    <a class="video-link" href="https://bibleproject.com/explore/video/god/" target="_blank">bibleproject.com →</a>
+  </div>
+
+  <!-- MONDAY -->
+  <div class="section-mark">Monday</div>
+
+  <section class="day" id="monday">
+    <div class="day-label">Day One</div>
+    <h2>The God you were handed</h2>
+
+    <p>Everyone gets handed a first picture of God.</p>
+    <p>Maybe from a parent. A grandmother. A church you went to as a kid. A movie. A friend's family. Sometimes from nothing in particular — just the air around you growing up.</p>
+    <p>You didn't choose it. It was just <em>there</em>.</p>
+    <p class="soft">Some people got handed an angry God. Some got a kind one. Some got a distant one. Some got a God who mostly just wanted them to behave.</p>
+    <p class="soft">Whatever you got, it's still in there somewhere. Even if you've moved past it. Even if you've never thought about it.</p>
+    <p>Worth pulling out and looking at.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">"For my thoughts are not your thoughts, neither are your ways my ways," declares the Lord.</div>
+      <div class="scripture-cite">Isaiah 55:8</div>
+      <div class="scripture-reflection">
+        <p>God says, kind of plainly: <em>I'm probably not who you think I am.</em></p>
+        <p>That's a strange thing to read. A little unsettling. Also kind of freeing.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight, sit with this</div>
+      <p>Who handed you your first picture of God?</p>
+      <p>If you had to describe that picture in three words, what would they be?</p>
+      <div class="prompt-action">
+        <strong>In your journal</strong>
+        Write down those three words. That's it for today.
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDNESDAY -->
+  <div class="section-mark">Wednesday</div>
+
+  <section class="day" id="wednesday">
+    <div class="day-label">Day Two</div>
+    <h2>The God in the air</h2>
+
+    <p>We don't form our beliefs in a vacuum.</p>
+    <p>Friends. Social media. Movies. Music. Whatever the general "vibe" of the moment is. All of it teaches us things about God whether we notice or not.</p>
+    <p class="soft">The God of our cultural moment usually goes something like this:</p>
+    <p class="soft"><em>He exists. Probably. He wants you to be a good person. He wants you to be happy. He shows up when you need Him and leaves you alone otherwise. He doesn't really have strong opinions about how you live. Most decent people are fine with Him.</em></p>
+    <p>It's a comfortable picture.</p>
+    <p>It's also probably not the God of the Bible.</p>
+    <p class="soft">But it's so common that we usually just absorb it without realizing. It feels like "what God is" because everyone around us seems to think so.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">They traded the truth about God for a lie.</div>
+      <div class="scripture-cite">Romans 1:25</div>
+      <div class="scripture-reflection">
+        <p>Paul isn't talking about people bowing down to statues here. He's talking about something quieter — the human habit of swapping the real God for a version that's easier to live with.</p>
+        <p>Every generation does it. Including ours.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight, sit with this</div>
+      <p>What does the world around you seem to believe about God? Even the unspoken stuff.</p>
+      <p>How much of <em>your</em> picture might actually be that picture, picked up without you noticing?</p>
+      <div class="prompt-action">
+        <strong>One sentence</strong>
+        <em>The God most people around me seem to believe in is __________.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIDAY -->
+  <div class="section-mark">Friday</div>
+
+  <section class="day" id="friday">
+    <div class="day-label">Day Three</div>
+    <h2>The God your life points to</h2>
+
+    <p>Okay. This is the harder one.</p>
+    <p>Forget what you were told. Forget what's in the air.</p>
+    <p>Just look at your week. Your decisions. What you reach for when you're stressed. What you chase when you're bored. What you do when no one's watching.</p>
+    <p>What kind of God does your <em>life</em> suggest you actually believe in?</p>
+    <p class="soft">Not the one you'd say out loud. The one your calendar and your bank account and your phone screen-time would point to if they had to guess.</p>
+    <p class="soft">This isn't a guilt thing. Everyone has a gap between what they say they believe and what they live like is true. Everyone.</p>
+    <p>But the God you <em>functionally</em> believe in is the one actually shaping your life. The one you say you believe in might not be doing much at all.</p>
+    <p>Worth seeing.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">These people honor me with their lips, but their hearts are far from me.</div>
+      <div class="scripture-cite">Matthew 15:8</div>
+      <div class="scripture-reflection">
+        <p>Jesus says this not to shame anyone. He's just naming something true.</p>
+        <p>You can say one thing. Live another. And not even realize it.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight</div>
+      <p>Look at this past week. What does your actual life suggest you believe about God?</p>
+      <p>Where's the biggest gap between what you'd <em>say</em> and what you <em>live</em>?</p>
+      <div class="prompt-action">
+        <strong>One sentence</strong>
+        <em>The God I actually live like is real is __________.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUNDAY -->
+  <section class="sunday" id="sunday">
+    <div class="day-label">Sunday Reflection</div>
+    <h2>Looking back at the week</h2>
+
+    <p>Pull out what you wrote this week.</p>
+
+    <div class="sunday-recall">
+      <div class="recall-label">Your three sentences</div>
+      <p>The God I was told about is __________.</p>
+      <p>The God most people around me seem to believe in is __________.</p>
+      <p>The God I actually live like is real is __________.</p>
+    </div>
+
+    <p>Read them slowly. Sit with them for a minute.</p>
+    <p>Then take your time with these:</p>
+
+    <ol class="sunday-questions">
+      <li>What did you notice about yourself this week?</li>
+      <li>What did you notice about God — or about your picture of Him?</li>
+      <li>Where did you resist? Where did you lean in?</li>
+      <li>What's one honest sentence you'd write about where you are right now?</li>
+      <li>What do you want to carry into next week?</li>
+    </ol>
+
+    <p class="soft">There's no right answer. The point isn't to land somewhere. The point is to be honest about where you actually are.</p>
+
+    <div class="closing">
+      <p>That's enough for this week.</p>
+    </div>
+
+    <div style="margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" style="font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink-faded); text-decoration: none; letter-spacing: 0.1em;">← All Weeks</a>
+      <a href="week-2.html" style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); text-decoration: none; border-bottom: 1px solid var(--rust-soft); padding-bottom: 4px;">Week Two →</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan One — A Reflection Before the Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1ea;
+    --paper-deep: #ebe5d9;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --ink-faded: #8a7d6e;
+    --rust: #9c4221;
+    --rust-soft: #b85a3a;
+    --rule: #d4ccbd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139, 115, 85, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 80px;
+    margin-bottom: 64px;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+
+  .plan-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 60px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  .intro {
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+
+  .intro p { margin-bottom: 18px; }
+
+  .intro p.emphasis { color: var(--ink); }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 64px 0 32px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  p.soft { color: var(--ink-soft); }
+
+  em { font-style: italic; }
+
+  .section-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-faded);
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin: 72px 0 48px;
+    position: relative;
+  }
+
+  .section-mark::before,
+  .section-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-mark::before { left: 50%; transform: translateX(-180px); }
+  .section-mark::after { left: 50%; transform: translateX(100px); }
+
+  .rhythm {
+    margin: 32px 0;
+  }
+
+  .rhythm-item {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rhythm-item:last-child { border-bottom: none; }
+
+  .rhythm-day {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    flex-shrink: 0;
+    width: 90px;
+    padding-top: 4px;
+  }
+
+  .rhythm-detail {
+    flex: 1;
+  }
+
+  .rhythm-detail strong {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .rhythm-detail span {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .weeks-preview {
+    margin: 32px 0;
+  }
+
+  .week-preview {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .week-preview:last-child { border-bottom: none; }
+
+  .week-preview-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+  }
+
+  .week-preview-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+  }
+
+  .week-preview-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .promise {
+    margin: 64px 0;
+    padding: 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+  }
+
+  .promise-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .promise p {
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .promise p:last-child { margin-bottom: 0; }
+
+  .cta {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .cta-link {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-soft);
+    padding-bottom: 4px;
+    transition: color 0.2s;
+  }
+
+  .cta-link:hover { color: var(--rust-soft); }
+
+  .home-link {
+    display: inline-block;
+    margin-bottom: 48px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-faded);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+
+  .home-link:hover { color: var(--rust); }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .page { padding: 48px 24px 80px; }
+    .cover { min-height: 70vh; padding-bottom: 60px; margin-bottom: 48px; }
+    .section-mark::before,
+    .section-mark::after { width: 50px; }
+    .section-mark::before { transform: translateX(-130px); }
+    .section-mark::after { transform: translateX(80px); }
+    .promise { padding: 24px; }
+    .rhythm-item { flex-direction: column; gap: 8px; }
+    .rhythm-day { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a href="index.html" class="home-link">← All Weeks</a>
+
+  <section class="cover">
+    <div class="eyebrow">Plan One</div>
+    <div class="plan-label">A Reflection Before the Journey</div>
+    <h1>Where do I<br>actually stand?</h1>
+    <div class="intro">
+      <p>Before you can hear God, you have to know what you're listening for.</p>
+      <p>Most of us have never really stopped to ask what we believe — or what we want to believe — about Him.</p>
+      <p class="emphasis">This isn't a study. It's four weeks of honest reflection. About yourself. About God. About where you actually are right now.</p>
+    </div>
+  </section>
+
+  <h2>What this is</h2>
+  <p>This is the first plan in a series. It's not designed to teach you about God. Not yet.</p>
+  <p>It's designed to help you get honest about where you currently stand — what you believe, what you want, what you're afraid of, and whether you're actually ready to go further.</p>
+  <p class="soft">Most curricula skip this part. They jump straight to teaching, assuming you're ready to receive it. But if you've never sat with your own honest thoughts about God, the teaching doesn't land. It just bounces off whatever picture you were already carrying.</p>
+  <p>So we start here. With you. With reflection. With the truth of where you are.</p>
+
+  <h2>What this isn't</h2>
+  <p>This isn't a Bible study. There's a little Scripture, used carefully, but the focus is your own honest reflection — not learning content.</p>
+  <p>This isn't a test. There's no right answer to find. Nothing you write gets graded, shared, or reviewed. The journal is yours alone.</p>
+  <p>This isn't a pressure campaign. If you finish these four weeks and realize you're not ready to commit to anything — that's a real, valid, honest outcome. Better to know that than to fake your way forward.</p>
+  <p class="soft">The only thing this plan asks is honesty. With yourself. About yourself.</p>
+
+  <div class="section-mark">The Rhythm</div>
+
+  <p>Each week follows the same simple rhythm. Light enough to fit a full life. Slow enough to actually land.</p>
+
+  <div class="rhythm">
+    <div class="rhythm-item">
+      <div class="rhythm-day">Monday</div>
+      <div class="rhythm-detail">
+        <strong>A short reading</strong>
+        <span>About 4–5 minutes. One Scripture. One question to sit with. One sentence to write.</span>
+      </div>
+    </div>
+    <div class="rhythm-item">
+      <div class="rhythm-day">Wednesday</div>
+      <div class="rhythm-detail">
+        <strong>Another short reading</strong>
+        <span>Same rhythm. Goes one layer deeper than Monday's question.</span>
+      </div>
+    </div>
+    <div class="rhythm-item">
+      <div class="rhythm-day">Friday</div>
+      <div class="rhythm-detail">
+        <strong>The hardest one of the week</strong>
+        <span>Same rhythm. The question that asks for the most honesty.</span>
+      </div>
+    </div>
+    <div class="rhythm-item">
+      <div class="rhythm-day">Sunday</div>
+      <div class="rhythm-detail">
+        <strong>A longer reflection</strong>
+        <span>20–30 minutes. Look back at the week. Five questions, the same five every week, so you can see where you've moved.</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="soft">There's also one short video each week — about 6 minutes — that opens the door visually. You can watch it whenever feels right.</p>
+
+  <div class="section-mark">On Journaling</div>
+
+  <p>The journaling is the most important part.</p>
+  <p>Not the reading. Not the videos. The writing.</p>
+  <p class="soft">Reflection without writing tends to dissolve. You think a thought, it feels meaningful, and then you forget you ever had it. Writing slows the thought down enough to look at it. It also gives you something to come back to.</p>
+  <p>Use whatever you want. A real notebook with a pen. A note on your phone. A doc on your laptop. Doesn't matter. Use what you'll actually open.</p>
+  <p class="soft">A small encouragement: handwriting tends to surface honesty better than typing, because it's slower. But the best journal is the one you'll actually use. Pick what works.</p>
+
+  <div class="promise">
+    <div class="promise-label">A small promise</div>
+    <p>Nothing you write here goes anywhere but to you.</p>
+    <p>No one is reading it. No one is checking. There's no leader to report to, no group to share with, no spiritual scoreboard. The journal is a closed door.</p>
+    <p>That matters because honest reflection only works when it's safe. So write the things you wouldn't say out loud. That's where the real work happens.</p>
+  </div>
+
+  <div class="section-mark">The Four Weeks</div>
+
+  <div class="weeks-preview">
+    <div class="week-preview">
+      <div class="week-preview-num">Week One</div>
+      <div class="week-preview-title">What do I actually believe?</div>
+      <div class="week-preview-desc">Looking honestly at the picture of God you've been carrying — where it came from, what's in it, and whether it's actually yours.</div>
+    </div>
+    <div class="week-preview">
+      <div class="week-preview-num">Week Two</div>
+      <div class="week-preview-title">What do I want to be true?</div>
+      <div class="week-preview-desc">Examining what you'd <em>want</em> God to be — and noticing the gap between the God you'd design and the God who actually exists.</div>
+    </div>
+    <div class="week-preview">
+      <div class="week-preview-num">Week Three</div>
+      <div class="week-preview-title">What am I afraid of?</div>
+      <div class="week-preview-desc">Looking at the fears underneath your hesitation. What you'd lose. What you might find. What's been holding the door shut.</div>
+    </div>
+    <div class="week-preview">
+      <div class="week-preview-num">Week Four</div>
+      <div class="week-preview-title">Where am I now?</div>
+      <div class="week-preview-desc">Looking back at everything you've written. Naming where you actually stand. Deciding what you want to do next.</div>
+    </div>
+  </div>
+
+  <div class="section-mark">One Last Thing</div>
+
+  <p>You don't have to know what you think before you start.</p>
+  <p>You don't have to be sure of anything. You don't have to commit to anything by reading this.</p>
+  <p class="soft">All you have to do is show up. Three short readings a week. One longer reflection on Sunday. Honest writing in between.</p>
+  <p>Four weeks from now, you'll know more about where you actually are than you do right now. That's the whole goal.</p>
+  <p>That's enough.</p>
+
+  <div class="cta">
+    <a href="week-1.html" class="cta-link">Begin Week One →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

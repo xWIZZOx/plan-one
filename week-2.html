@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week Two — What Do I Want to Be True?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1ea;
+    --paper-deep: #ebe5d9;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --ink-faded: #8a7d6e;
+    --rust: #9c4221;
+    --rust-soft: #b85a3a;
+    --rule: #d4ccbd;
+    --highlight: #ede5d2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139, 115, 85, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-bottom: 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-faded);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+
+  .home-link:hover { color: var(--rust); }
+
+  .cover {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 100px;
+    margin-bottom: 80px;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+
+  .week-number {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  h1.cover-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  .cover-intro {
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+
+  .cover-intro p { margin-bottom: 18px; }
+  .cover-intro p.emphasis { color: var(--ink); }
+
+  .section-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-faded);
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin: 80px 0 48px;
+    position: relative;
+  }
+
+  .section-mark::before,
+  .section-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-mark::before { left: 50%; transform: translateX(-180px); }
+  .section-mark::after { left: 50%; transform: translateX(100px); }
+
+  .day {
+    margin-top: 64px;
+    scroll-margin-top: 40px;
+  }
+
+  .day-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 40px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  p.soft { color: var(--ink-soft); }
+
+  em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  ul {
+    list-style: none;
+    margin: 24px 0 32px;
+    padding-left: 24px;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+  }
+
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+  }
+
+  .scripture {
+    margin: 56px 0;
+    padding: 0 0 0 32px;
+    border-left: 2px solid var(--rust);
+    position: relative;
+  }
+
+  .scripture-text {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.005em;
+  }
+
+  .scripture-cite {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+  }
+
+  .scripture-reflection {
+    margin-top: 32px;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .scripture-reflection p { margin-bottom: 16px; }
+
+  .prompt {
+    margin: 56px 0 32px;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .prompt-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+  }
+
+  .prompt p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .prompt-action {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .prompt-action strong {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .prompt-action em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .video-card {
+    margin: 48px 0;
+    padding: 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .video-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .video-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .video-duration {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-faded);
+    margin-bottom: 16px;
+  }
+
+  .video-card p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .video-link {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-soft);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .video-link:hover { color: var(--rust-soft); }
+
+  .sunday {
+    margin-top: 96px;
+    padding-top: 80px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sunday h2 {
+    margin-bottom: 32px;
+  }
+
+  .sunday-recall {
+    margin: 32px 0;
+    padding: 28px 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+  }
+
+  .sunday-recall .recall-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .sunday-recall p {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .sunday-questions {
+    margin: 40px 0 32px;
+    counter-reset: question;
+  }
+
+  .sunday-questions li {
+    counter-increment: question;
+    padding-left: 48px;
+    margin-bottom: 24px;
+    position: relative;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .sunday-questions li::before {
+    content: counter(question, decimal-leading-zero);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    position: absolute;
+    left: 0;
+    top: 4px;
+  }
+
+  .closing {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .closing p {
+    font-style: italic;
+    color: var(--ink-faded);
+    font-size: 16px;
+  }
+
+  .nav-footer {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-footer a {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-prev {
+    color: var(--ink-faded);
+  }
+
+  .nav-prev:hover { color: var(--rust); }
+
+  .nav-next {
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border-bottom: 1px solid var(--rust-soft);
+    padding-bottom: 4px;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .page { padding: 48px 24px 80px; }
+    .cover { min-height: 80vh; padding-bottom: 60px; margin-bottom: 48px; }
+    .scripture { padding-left: 20px; }
+    .scripture-text { font-size: 21px; }
+    .section-mark::before,
+    .section-mark::after { width: 50px; }
+    .section-mark::before { transform: translateX(-130px); }
+    .section-mark::after { transform: translateX(80px); }
+    .video-card, .sunday-recall, .prompt-action { padding: 24px; }
+    .sunday-questions li { padding-left: 36px; }
+  }
+
+  @media print {
+    body { background: white; font-size: 11pt; }
+    body::before { display: none; }
+    .page { max-width: 100%; padding: 0.75in; }
+    .home-link, .nav-footer { display: none; }
+    .cover { min-height: auto; page-break-after: always; padding-bottom: 0; margin-bottom: 0; }
+    .day { page-break-inside: avoid; }
+    .sunday { page-break-before: always; }
+    h1.cover-title { font-size: 36pt; }
+    h2 { font-size: 18pt; }
+    .scripture-text { font-size: 14pt; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a href="index.html" class="home-link">← All Weeks</a>
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="eyebrow">Plan One · A Reflection Before the Journey</div>
+    <div class="week-number">Week Two</div>
+    <h1 class="cover-title">What do I<br>want to be true?</h1>
+    <div class="cover-intro">
+      <p>Last week was about the God you've been carrying — where the picture came from and what it looks like now.</p>
+      <p>This week is different. This week is about <em>you</em>.</p>
+      <p class="emphasis">Specifically: what you <em>want</em> to be true about God.</p>
+      <p>Because most of us have preferences. Strong ones. Things we hope God is. Things we hope He isn't. Things we'd quietly prefer Him to leave alone.</p>
+      <p>Worth looking at.</p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <div class="video-card">
+    <div class="video-label">Anchor Video · Watch this week</div>
+    <div class="video-title">The Bible Project — "The Gospel of the Kingdom"</div>
+    <div class="video-duration">About 6 minutes</div>
+    <p>This one introduces what the Bible says God is actually offering. A useful contrast for this week — because we're going to be looking at what <em>you'd</em> want from God.</p>
+    <a class="video-link" href="https://bibleproject.com/explore/video/gospel-kingdom/" target="_blank">bibleproject.com →</a>
+  </div>
+
+  <!-- MONDAY -->
+  <div class="section-mark">Monday</div>
+
+  <section class="day" id="monday">
+    <div class="day-label">Day One</div>
+    <h2>What you want from God</h2>
+
+    <p>If you could design God yourself — pick His traits, decide what He cares about — what would He look like?</p>
+    <p class="soft">Most people, if they're honest, would design a God who:</p>
+    <ul>
+      <li>Loves them</li>
+      <li>Forgives easily</li>
+      <li>Doesn't ask too much</li>
+      <li>Shows up when needed</li>
+      <li>Stays out of the way otherwise</li>
+      <li>Makes sure things turn out okay in the end</li>
+    </ul>
+    <p>That's a pretty common wishlist.</p>
+    <p class="soft">There's nothing shameful about having one. We all do.</p>
+    <p>But it's worth pulling out and looking at. Because the God we <em>want</em> and the God who <em>actually exists</em> might not be the same.</p>
+    <p>And if they're not — that matters.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">You thought I was exactly like you.</div>
+      <div class="scripture-cite">Psalm 50:21</div>
+      <div class="scripture-reflection">
+        <p>This is God speaking, in one of the more uncomfortable verses in the Old Testament. He's not angry. He's just naming something honest about how humans tend to think.</p>
+        <p>We assume God is a slightly bigger version of us. With our preferences. Our priorities. Our blind spots.</p>
+        <p>He's saying: <em>I'm not.</em></p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight, sit with this</div>
+      <p>If you got to design God — what would He be like?</p>
+      <p>What would you make sure He cared about? What would you make sure He didn't?</p>
+      <div class="prompt-action">
+        <strong>In your journal</strong>
+        Write a short list. No filter. Whatever's actually there.
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDNESDAY -->
+  <div class="section-mark">Wednesday</div>
+
+  <section class="day" id="wednesday">
+    <div class="day-label">Day Two</div>
+    <h2>What you want God to leave alone</h2>
+
+    <p>Here's a sharper version of the same question.</p>
+    <p>Most of us are fine with God being involved in <em>some</em> parts of our lives. The hard parts. The parts we want help with. The parts we'd like to clean up.</p>
+    <p>But there are usually a few areas we'd quietly prefer He didn't get into.</p>
+    <p class="soft">Could be a relationship. A habit. A career path. How we spend money. How we spend time. What we look at on our phones. A grudge we're holding. A version of ourselves we like being.</p>
+    <p>We'd take a God who fixes things.</p>
+    <p>We're not as sure about a God who has <em>opinions</em> about us.</p>
+    <p class="soft">This is one of the most honest things you can notice about yourself. Where the line is. What's "off-limits."</p>
+
+    <div class="scripture">
+      <div class="scripture-text">Lord, you have searched me and known me.</div>
+      <div class="scripture-cite">Psalm 139:1</div>
+      <div class="scripture-reflection">
+        <p>David wrote this. And then he kept going — for 23 more verses — about how God knows everything about him. His thoughts. His words before he says them. The places he goes. The places he hides.</p>
+        <p>David found that comforting.</p>
+        <p>A lot of us would find it threatening.</p>
+        <p>That gap is worth noticing.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight, sit with this</div>
+      <p>Are there parts of your life you'd rather God not weigh in on?</p>
+      <p class="soft">Not as a confession. Just as an observation.</p>
+      <div class="prompt-action">
+        <strong>One sentence</strong>
+        <em>The part of my life I'd quietly prefer God leave alone is __________.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIDAY -->
+  <div class="section-mark">Friday</div>
+
+  <section class="day" id="friday">
+    <div class="day-label">Day Three</div>
+    <h2>What you'd want from heaven</h2>
+
+    <p>Last one this week. And it might be the most revealing.</p>
+    <p>If you could choose what eternity with God looks like — what would you want?</p>
+    <p class="soft">Most people, if pressed, want something like:</p>
+    <ul>
+      <li>A nice version of this life</li>
+      <li>The people they love</li>
+      <li>No pain</li>
+      <li>No more stress</li>
+      <li>Something peaceful</li>
+      <li>Maybe a beach</li>
+    </ul>
+    <p>Notice what's missing from a lot of those answers?</p>
+    <p><em>God Himself.</em></p>
+    <p class="soft">A lot of people want heaven. They want the <em>promise</em> of it. They're just less sure about wanting <em>Him</em>.</p>
+    <p>That's worth sitting with.</p>
+    <p class="soft">Because the Bible's version of heaven isn't really a place — it's a person. It's <em>being with God</em>. If you take God out of heaven, there's no heaven left. Just a nice vacation.</p>
+    <p>If the appeal of eternity is mostly <em>eternity</em>, and not mostly <em>God</em> — that's data about where you actually are.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">Whom have I in heaven but you? And earth has nothing I desire besides you.</div>
+      <div class="scripture-cite">Psalm 73:25</div>
+      <div class="scripture-reflection">
+        <p>This is what someone who actually wants God sounds like.</p>
+        <p>Read it again, slowly. Ask yourself honestly — does that sound like you? Or does it sound like a stretch?</p>
+        <p>Either answer is okay. The point is to know which one is true.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight</div>
+      <p>When you think about eternity — what's the appeal? Be honest.</p>
+      <p>Is it being with God? Or is it more about everything that <em>comes with</em> being with God?</p>
+      <div class="prompt-action">
+        <strong>One sentence</strong>
+        <em>When I think about eternity, what I actually want is __________.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUNDAY -->
+  <section class="sunday" id="sunday">
+    <div class="day-label">Sunday Reflection</div>
+    <h2>Looking back at the week</h2>
+
+    <p>Pull out what you wrote this week.</p>
+
+    <div class="sunday-recall">
+      <div class="recall-label">Your three pieces</div>
+      <p>Your "designer God" list</p>
+      <p>The part of my life I'd quietly prefer God leave alone is __________.</p>
+      <p>When I think about eternity, what I actually want is __________.</p>
+    </div>
+
+    <p>Read them slowly. Sit with them.</p>
+    <p>Then take your time with these:</p>
+
+    <ol class="sunday-questions">
+      <li>What did you notice about yourself this week?</li>
+      <li>What did you notice about God — or about your picture of Him?</li>
+      <li>Where did you resist? Where did you lean in?</li>
+      <li>What's one honest sentence you'd write about where you are right now?</li>
+      <li>What do you want to carry into next week?</li>
+    </ol>
+
+    <p class="soft">A reminder: there's still no right answer. If this week surfaced things you didn't expect — uncomfortable, surprising, confusing — that's the week working.</p>
+    <p class="soft">If it surfaced nothing yet, that's also fine. Some things take time.</p>
+
+    <div class="closing">
+      <p>That's enough for this week.</p>
+    </div>
+
+    <div class="nav-footer">
+      <a href="week-1.html" class="nav-prev">← Week One</a>
+      <a href="week-3.html" class="nav-next">Week Three →</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

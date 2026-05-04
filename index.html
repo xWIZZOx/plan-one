@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan One — Where Do I Actually Stand?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1ea;
+    --paper-deep: #ebe5d9;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --ink-faded: #8a7d6e;
+    --rust: #9c4221;
+    --rust-soft: #b85a3a;
+    --rule: #d4ccbd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139, 115, 85, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    margin-bottom: 80px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+
+  .plan-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+
+  .subtitle {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+
+  .intro-card {
+    margin-bottom: 64px;
+    padding: 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .intro-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42, 37, 32, 0.08);
+  }
+
+  .intro-card-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+  }
+
+  .intro-card-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+  }
+
+  .intro-card-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .weeks {
+    margin-top: 16px;
+  }
+
+  .week-card {
+    display: block;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: inherit;
+    transition: padding 0.2s ease;
+  }
+
+  .week-card:hover {
+    padding-left: 8px;
+  }
+
+  .week-card:hover .week-arrow {
+    transform: translateX(4px);
+    color: var(--rust);
+  }
+
+  .week-card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .week-card-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    flex-shrink: 0;
+    width: 80px;
+    padding-top: 8px;
+  }
+
+  .week-card-content {
+    flex: 1;
+  }
+
+  .week-card-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+  }
+
+  .week-card-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .week-arrow {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    color: var(--ink-faded);
+    flex-shrink: 0;
+    padding-top: 4px;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  em { font-style: italic; }
+
+  .footer {
+    margin-top: 96px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .footer p {
+    font-style: italic;
+    color: var(--ink-faded);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .page { padding: 48px 24px 80px; }
+    .header { margin-bottom: 56px; padding-bottom: 48px; }
+    .intro-card { padding: 24px; }
+    .week-card-row { gap: 16px; }
+    .week-card-num { width: 64px; font-size: 10px; }
+    .week-card-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="eyebrow">Plan One</div>
+    <div class="plan-label">A Reflection Before the Journey</div>
+    <h1>Where do I<br>actually stand?</h1>
+    <div class="subtitle">Four weeks of honest reflection. About yourself, about God, about where you actually are right now.</div>
+  </div>
+
+  <div class="section-label">Start Here</div>
+
+  <a href="intro.html" class="intro-card">
+    <div class="intro-card-label">Before You Begin</div>
+    <div class="intro-card-title">How this plan works</div>
+    <div class="intro-card-desc">A short read explaining the rhythm, the journaling, and what to expect from the four weeks ahead.</div>
+  </a>
+
+  <div class="section-label">The Four Weeks</div>
+
+  <div class="weeks">
+
+    <a href="week-1.html" class="week-card">
+      <div class="week-card-row">
+        <div class="week-card-num">Week One</div>
+        <div class="week-card-content">
+          <div class="week-card-title">What do I actually believe?</div>
+          <div class="week-card-desc">Looking honestly at the picture of God you've been carrying — where it came from, what's in it, and whether it's actually yours.</div>
+        </div>
+        <div class="week-arrow">→</div>
+      </div>
+    </a>
+
+    <a href="week-2.html" class="week-card">
+      <div class="week-card-row">
+        <div class="week-card-num">Week Two</div>
+        <div class="week-card-content">
+          <div class="week-card-title">What do I want to be true?</div>
+          <div class="week-card-desc">Examining what you'd <em>want</em> God to be — and noticing the gap between the God you'd design and the God who actually exists.</div>
+        </div>
+        <div class="week-arrow">→</div>
+      </div>
+    </a>
+
+    <a href="week-3.html" class="week-card">
+      <div class="week-card-row">
+        <div class="week-card-num">Week Three</div>
+        <div class="week-card-content">
+          <div class="week-card-title">What am I afraid of?</div>
+          <div class="week-card-desc">Looking at the fears underneath your hesitation. What you'd lose. What you might find. What's been holding the door shut.</div>
+        </div>
+        <div class="week-arrow">→</div>
+      </div>
+    </a>
+
+    <a href="week-4.html" class="week-card">
+      <div class="week-card-row">
+        <div class="week-card-num">Week Four</div>
+        <div class="week-card-content">
+          <div class="week-card-title">Where am I now?</div>
+          <div class="week-card-desc">Looking back at everything you've written. Naming where you actually stand. Deciding what you want to do next.</div>
+        </div>
+        <div class="week-arrow">→</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <p>Take it slow. Be honest.<br>That's the whole thing.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

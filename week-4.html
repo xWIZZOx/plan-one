@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week Four — Where Am I Now?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1ea;
+    --paper-deep: #ebe5d9;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --ink-faded: #8a7d6e;
+    --rust: #9c4221;
+    --rust-soft: #b85a3a;
+    --rule: #d4ccbd;
+    --highlight: #ede5d2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139, 115, 85, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-bottom: 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-faded);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+
+  .home-link:hover { color: var(--rust); }
+
+  .cover {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 100px;
+    margin-bottom: 80px;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+
+  .week-number {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  h1.cover-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  .cover-intro {
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+
+  .cover-intro p { margin-bottom: 18px; }
+  .cover-intro p.emphasis { color: var(--ink); }
+
+  .section-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-faded);
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin: 80px 0 48px;
+    position: relative;
+  }
+
+  .section-mark::before,
+  .section-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-mark::before { left: 50%; transform: translateX(-180px); }
+  .section-mark::after { left: 50%; transform: translateX(100px); }
+
+  .day {
+    margin-top: 64px;
+    scroll-margin-top: 40px;
+  }
+
+  .day-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 40px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  p.soft { color: var(--ink-soft); }
+
+  em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  ul {
+    list-style: none;
+    margin: 24px 0 32px;
+    padding-left: 24px;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+  }
+
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+  }
+
+  .scripture {
+    margin: 56px 0;
+    padding: 0 0 0 32px;
+    border-left: 2px solid var(--rust);
+    position: relative;
+  }
+
+  .scripture-text {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.005em;
+  }
+
+  .scripture-cite {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+  }
+
+  .scripture-reflection {
+    margin-top: 32px;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .scripture-reflection p { margin-bottom: 16px; }
+
+  .prompt {
+    margin: 56px 0 32px;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .prompt-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+  }
+
+  .prompt p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .prompt-action {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .prompt-action strong {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .prompt-action em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .video-card {
+    margin: 48px 0;
+    padding: 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .video-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .video-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .video-duration {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-faded);
+    margin-bottom: 16px;
+  }
+
+  .video-card p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .video-link {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-soft);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .video-link:hover { color: var(--rust-soft); }
+
+  .lookback {
+    margin: 32px 0;
+    padding: 28px 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+  }
+
+  .lookback-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .lookback p {
+    color: var(--ink);
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .lookback p.italic {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .lookback p:last-child { margin-bottom: 0; }
+
+  .three-paths {
+    margin: 48px 0;
+  }
+
+  .path {
+    margin-bottom: 32px;
+    padding: 28px 32px;
+    background: var(--paper-deep);
+    border-radius: 2px;
+  }
+
+  .path:last-child { margin-bottom: 0; }
+
+  .path-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+  }
+
+  .path-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: -0.005em;
+  }
+
+  .path p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .path p:last-child { margin-bottom: 0; }
+
+  .sunday {
+    margin-top: 96px;
+    padding-top: 80px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sunday h2 { margin-bottom: 32px; }
+
+  .sunday-questions {
+    margin: 40px 0 32px;
+    counter-reset: question;
+  }
+
+  .sunday-questions li {
+    counter-increment: question;
+    padding-left: 48px;
+    margin-bottom: 24px;
+    position: relative;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .sunday-questions li::before {
+    content: counter(question, decimal-leading-zero);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    position: absolute;
+    left: 0;
+    top: 4px;
+  }
+
+  .closing {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .closing p {
+    font-style: italic;
+    color: var(--ink-faded);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .closing p:last-child { margin-bottom: 0; }
+
+  .nav-footer {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-footer a {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-prev { color: var(--ink-faded); }
+  .nav-prev:hover { color: var(--rust); }
+
+  .nav-home {
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border-bottom: 1px solid var(--rust-soft);
+    padding-bottom: 4px;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .page { padding: 48px 24px 80px; }
+    .cover { min-height: 80vh; padding-bottom: 60px; margin-bottom: 48px; }
+    .scripture { padding-left: 20px; }
+    .scripture-text { font-size: 21px; }
+    .section-mark::before,
+    .section-mark::after { width: 50px; }
+    .section-mark::before { transform: translateX(-130px); }
+    .section-mark::after { transform: translateX(80px); }
+    .video-card, .lookback, .path, .prompt-action { padding: 24px; }
+    .sunday-questions li { padding-left: 36px; }
+  }
+
+  @media print {
+    body { background: white; font-size: 11pt; }
+    body::before { display: none; }
+    .page { max-width: 100%; padding: 0.75in; }
+    .home-link, .nav-footer { display: none; }
+    .cover { min-height: auto; page-break-after: always; padding-bottom: 0; margin-bottom: 0; }
+    .day { page-break-inside: avoid; }
+    .sunday { page-break-before: always; }
+    h1.cover-title { font-size: 36pt; }
+    h2 { font-size: 18pt; }
+    .scripture-text { font-size: 14pt; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a href="index.html" class="home-link">← All Weeks</a>
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="eyebrow">Plan One · A Reflection Before the Journey</div>
+    <div class="week-number">Week Four</div>
+    <h1 class="cover-title">Where am I<br>now?</h1>
+    <div class="cover-intro">
+      <p>This week is different from the others.</p>
+      <p>No new questions. No new content to wrestle with.</p>
+      <p class="emphasis">This week, you look back at everything you've written — and decide where you actually are.</p>
+      <p>That's the whole goal of this plan. To know.</p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <div class="video-card">
+    <div class="video-label">Anchor Video · Watch this week</div>
+    <div class="video-title">The Bible Project — "The Gospel"</div>
+    <div class="video-duration">About 6 minutes</div>
+    <p>You've spent three weeks looking at yourself. This video looks at what God has actually been saying — the message at the center of everything. Worth watching as you wrap this plan.</p>
+    <a class="video-link" href="https://bibleproject.com/explore/video/the-gospel/" target="_blank">bibleproject.com →</a>
+  </div>
+
+  <!-- MONDAY -->
+  <div class="section-mark">Monday</div>
+
+  <section class="day" id="monday">
+    <div class="day-label">Day One</div>
+    <h2>Reading yourself back</h2>
+
+    <p>Pull out your journal. All of it.</p>
+    <p>Read through what you wrote in Week One — the three sentences about the God you were told about, the God in the air, the God your life points to.</p>
+    <p>Then Week Two — your "designer God" list, what you'd want God to leave alone, what you'd really want from eternity.</p>
+    <p>Then Week Three — what you're afraid you might find, what you'd be most afraid to give up, what you're really afraid of.</p>
+    <p>Read it all slowly.</p>
+    <p class="soft">Don't analyze yet. Don't try to find a theme. Just read what you wrote, in order, like you're reading someone else's words.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">Search me, O God, and know my heart; test me and know my anxious thoughts. See if there is any offensive way in me, and lead me in the way everlasting.</div>
+      <div class="scripture-cite">Psalm 139:23-24</div>
+      <div class="scripture-reflection">
+        <p>This is David, again. Asking God to look at him.</p>
+        <p>Notice what he doesn't ask. He doesn't ask God to ignore the parts of him that are broken. He doesn't ask God to grade on a curve.</p>
+        <p>He asks God to <em>see</em>. Honestly. All the way through.</p>
+        <p>That's a brave prayer. It's also the prayer that opens the door.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight</div>
+      <p>What's the pattern you see across your three weeks of writing?</p>
+      <p>If you had to describe the person who wrote those entries — gently, honestly — what would you say about them?</p>
+      <div class="prompt-action">
+        <strong>A few sentences</strong>
+        Just describe what you see. Don't fix anything. Don't conclude anything. Just look.
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDNESDAY -->
+  <div class="section-mark">Wednesday</div>
+
+  <section class="day" id="wednesday">
+    <div class="day-label">Day Two</div>
+    <h2>What's actually changed</h2>
+
+    <p>Three weeks ago, you didn't know what you'd write tonight.</p>
+    <p>You didn't know which sentences would come out. Which fears would surface. Which preferences you'd notice. Which assumptions you'd been carrying.</p>
+    <p>Now you do.</p>
+    <p class="soft">Even if nothing about your life looks different — your circumstances, your habits, your beliefs — something has shifted. You've seen yourself a little more clearly. That's not nothing.</p>
+    <p>It's worth stopping to notice what's actually moved.</p>
+
+    <div class="scripture">
+      <div class="scripture-text">For now we see only a reflection as in a mirror; then we shall see face to face. Now I know in part; then I shall know fully, even as I am fully known.</div>
+      <div class="scripture-cite">1 Corinthians 13:12</div>
+      <div class="scripture-reflection">
+        <p>Paul wrote this. He's saying that right now, in this life, we only see partially. Like looking into a foggy mirror.</p>
+        <p>That's an honest acknowledgment. You're not going to figure everything out. Nobody does.</p>
+        <p>But seeing partially is still seeing. And it's better than not looking at all.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight</div>
+      <p>What do you understand about yourself now that you didn't four weeks ago?</p>
+      <p>What about God — or about your picture of Him — has shifted, even a little?</p>
+      <div class="prompt-action">
+        <strong>One sentence each</strong>
+        <em>About myself, I now see __________.</em><br>
+        <em>About God, I now see __________.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIDAY -->
+  <div class="section-mark">Friday</div>
+
+  <section class="day" id="friday">
+    <div class="day-label">Day Three</div>
+    <h2>What honest looks like for me</h2>
+
+    <p>This is the most important entry of the four weeks.</p>
+    <p>You've looked at what you believe. What you want. What you're afraid of. You've watched yourself across three weeks of writing.</p>
+    <p>Now the question is the simplest one of the whole plan, and the hardest:</p>
+    <p><em>Where am I, actually?</em></p>
+    <p class="soft">Not where you wish you were. Not where you'd say you were if someone asked at church. Not where you think you should be by now.</p>
+    <p>Where you actually are. Right now. Tonight.</p>
+
+    <div class="lookback">
+      <div class="lookback-label">Some honest possibilities</div>
+      <p class="italic">"I want to keep going. I'm ready to actually look at who God is, on His terms."</p>
+      <p class="italic">"I want to keep going, but cautiously. I have questions I need to work through first."</p>
+      <p class="italic">"I'm not sure yet. I need more time to sit with what came up."</p>
+      <p class="italic">"I see now that I'm not really ready. I want the promise but I'm not ready to actually commit."</p>
+      <p class="italic">"I realized I'm further from God than I thought, and I want to figure out why."</p>
+      <p class="italic">"I realized I'm closer to God than I thought, and I'm surprised by it."</p>
+      <p>Yours might be one of these. It might be something else entirely. There's no right answer.</p>
+    </div>
+
+    <div class="scripture">
+      <div class="scripture-text">Come to me, all you who are weary and burdened, and I will give you rest.</div>
+      <div class="scripture-cite">Matthew 11:28</div>
+      <div class="scripture-reflection">
+        <p>This is Jesus, talking to anyone who's tired.</p>
+        <p>He doesn't say "come once you've figured it out." He doesn't say "come once you're ready." He doesn't say "come once you've cleaned yourself up."</p>
+        <p>He just says: <em>come</em>.</p>
+        <p>Wherever you actually are tonight, that invitation is still standing.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-label">Tonight</div>
+      <p>Write the most honest sentence you can about where you are right now.</p>
+      <p class="soft">Not where you'd say you were to anyone else. Just to yourself. On the page.</p>
+      <div class="prompt-action">
+        <strong>One sentence</strong>
+        <em>Where I actually am, right now, is __________.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUNDAY -->
+  <section class="sunday" id="sunday">
+    <div class="day-label">Sunday Reflection · The Final Entry</div>
+    <h2>A letter to yourself</h2>
+
+    <p>This is the last entry of the plan.</p>
+    <p>Don't use the five questions this week. Use this prompt instead.</p>
+
+    <div class="lookback">
+      <div class="lookback-label">The final reflection</div>
+      <p>Write a letter to yourself.</p>
+      <p>It can be short or long. It can be raw or composed. It can be addressed to who you were four weeks ago, or who you'll be four weeks from now, or just to yourself, today.</p>
+      <p>The letter should honestly answer three things:</p>
+      <p class="italic">— Where I actually am right now, with God</p>
+      <p class="italic">— What I noticed about myself across these four weeks</p>
+      <p class="italic">— What I want to do next</p>
+      <p>That's it. Take as long as you need.</p>
+    </div>
+
+    <div class="section-mark">What's Next</div>
+
+    <p>Depending on where you landed, here's where things go from here.</p>
+
+    <div class="three-paths">
+
+      <div class="path">
+        <div class="path-label">If you're ready to go further</div>
+        <div class="path-title">There's a next plan.</div>
+        <p>If your honest answer is some version of <em>"yes, I want to actually learn who God is"</em> — there's a Plan Two waiting. It picks up where this one ends. Six weeks of looking at the God of the Bible: who He is, what He's said, what He's offering. Built on the foundation you've just laid.</p>
+        <p>You'll know when you're ready. There's no rush.</p>
+      </div>
+
+      <div class="path">
+        <div class="path-label">If you're not ready yet</div>
+        <div class="path-title">That's a real answer.</div>
+        <p>If you're sitting with <em>"I'm not ready,"</em> or <em>"I see now that I want the promise but not the commitment,"</em> or <em>"I have too many questions first"</em> — that's worth honoring.</p>
+        <p>It's better to know that than to fake your way forward. The work you did these four weeks isn't wasted. You can come back when something in you is actually open.</p>
+        <p>And in the meantime: keep watching. Keep noticing. Keep being honest with yourself. That's the work that prepares the ground.</p>
+      </div>
+
+      <div class="path">
+        <div class="path-label">If you're somewhere in between</div>
+        <div class="path-title">Stay there a while.</div>
+        <p>Some honest answers don't sort cleanly. <em>"I want to, but..."</em> is a real place to be. So is <em>"I think so, but I'm not sure why."</em></p>
+        <p>You don't have to decide tonight. You don't have to decide this month. The point of this plan was to know where you are — not to make you go anywhere.</p>
+        <p>If "in between" is the honest answer, that's the answer. Sit with it. See what it becomes.</p>
+      </div>
+
+    </div>
+
+    <div class="closing">
+      <p>You showed up for four weeks of honest reflection.</p>
+      <p>That's more than most people do.</p>
+      <p>Whatever you decided, however you landed — that's enough for now.</p>
+    </div>
+
+    <div class="nav-footer">
+      <a href="week-3.html" class="nav-prev">← Week Three</a>
+      <a href="index.html" class="nav-home">All Weeks →</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
